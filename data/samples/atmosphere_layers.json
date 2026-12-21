@@ -1,0 +1,6 @@
+{
+  "dataset": "atmospheric-sample-shells",
+  "is_illustrative": true,
+  "note": "Standard atmosphere altitude bands for Phase 1 3D Atmospheric Visualization PoC.",
+  "layers": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"]
+}

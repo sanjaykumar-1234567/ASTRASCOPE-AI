@@ -1,0 +1,7 @@
+{
+  "dataset": "planetary-sample-orbits",
+  "is_illustrative": true,
+  "live_tracking": false,
+  "note": "Sample circular/Keplerian orbital trajectories for Phase 1 Satellite Orbit Visualization PoC.",
+  "satellites": ["ISS-Sample", "Sentinel-2-Sample", "Terra-EOS-Sample", "HST-Sample"]
+}

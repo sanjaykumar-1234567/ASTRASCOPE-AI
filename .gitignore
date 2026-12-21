@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+.npm/
+.eslintcache
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Data & Experiments (keep structure, ignore large artifacts)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+experiments/runs/*
+!experiments/runs/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Incomplete downloads
+*.part
+
+# Include real Sentinel-2 GeoTIFF samples
+!data/raw/planetary/
+data/raw/planetary/*
+!data/raw/planetary/geospatial/
+data/raw/planetary/geospatial/*
+!data/raw/planetary/geospatial/*.tif
+
+# Incomplete downloads
+*.part
+
+# Include real Sentinel-2 GeoTIFF samples
+!data/raw/planetary/
+data/raw/planetary/*
+!data/raw/planetary/geospatial/
+data/raw/planetary/geospatial/*
+!data/raw/planetary/geospatial/*.tif
+
+# TypeScript build cache
+*.tsbuildinfo

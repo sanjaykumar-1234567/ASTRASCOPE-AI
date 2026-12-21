@@ -1,0 +1,6 @@
+{
+  "dataset": "cosmic-sample-ephemeris",
+  "is_illustrative": true,
+  "note": "Scaled illustrative parameters for Phase 1 3D Celestial Explorer PoC. Not verified astronomical ephemerides.",
+  "bodies": ["Sun", "Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn"]
+}

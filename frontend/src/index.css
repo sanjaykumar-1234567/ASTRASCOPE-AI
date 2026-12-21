@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b #040711;
+  }
+
+  body {
+    background-color: #040711;
+    color: #e2e8f0;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b #070c1c;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #070c1c;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #1e293b;
+    border-radius: 9999px;
+    border: 1px solid #070c1c;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #334155;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(12, 20, 42, 0.78), rgba(7, 12, 28, 0.88));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow: 0 8px 32px rgba(2, 6, 23, 0.55);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 36px rgba(6, 182, 212, 0.12);
+}
+
+.cesium-viewer-bottom {
+  font-size: 10px !important;
+}

@@ -1,0 +1,6 @@
+{
+  "dataset": "planetary-sample-sites",
+  "is_illustrative": false,
+  "note": "Static reference geographic coordinates for Phase 1 Earth globe PoC.",
+  "sites": ["Mauna Loa", "Paranal Observatory", "Svalbard Satellite Station", "Bengaluru"]
+}
