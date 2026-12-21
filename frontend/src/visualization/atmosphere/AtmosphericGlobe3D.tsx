@@ -143,7 +143,7 @@ const AtmosphereScene: React.FC<AtmosphereSceneProps> = ({
   );
 };
 
-export const AtmosphericGlobe3D: React.FC = () => {
+export const AtmosphericGlobe3D: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const [visibleLayers, setVisibleLayers] = useState<Record<string, boolean>>({
     troposphere: true,
     stratosphere: true,
@@ -160,7 +160,9 @@ export const AtmosphericGlobe3D: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full">
       <div
-        className="lg:col-span-9 relative rounded-xl overflow-hidden border border-cyan-500/20 bg-[#030712] min-h-[480px] h-[540px]"
+        className={`lg:col-span-9 relative rounded-xl overflow-hidden border border-cyan-500/20 bg-[#030712] ${
+          compact ? 'h-[370px] min-h-[340px]' : 'min-h-[480px] h-[540px]'
+        }`}
         data-testid="r3f-atmosphere-container"
       >
         <Canvas camera={{ position: [0, 2.5, 7.2], fov: 45 }} dpr={[1, 2]}>
@@ -181,7 +183,7 @@ export const AtmosphericGlobe3D: React.FC = () => {
         </div>
       </div>
 
-      <div className="lg:col-span-3 flex flex-col gap-3">
+      <div className={`lg:col-span-3 flex flex-col gap-3 ${compact ? 'lg:h-[370px] lg:overflow-y-auto pr-0.5' : ''}`}>
         <div className="glass-panel rounded-xl p-4">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-3">
             <Wind className="w-4 h-4" />

@@ -27,7 +27,7 @@ interface SelectedCoords {
   label: string;
 }
 
-export const EarthGlobe3D: React.FC = () => {
+export const EarthGlobe3D: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<Viewer | null>(null);
   const [activeLayer, setActiveLayer] = useState<ImageryLayerId>(getDefaultImageryLayerId);
@@ -194,7 +194,11 @@ export const EarthGlobe3D: React.FC = () => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full">
-      <div className="lg:col-span-9 relative rounded-xl overflow-hidden border border-cyan-500/20 bg-[#040711] min-h-[480px] h-[540px]">
+      <div
+        className={`lg:col-span-9 relative rounded-xl overflow-hidden border border-cyan-500/20 bg-[#040711] ${
+          compact ? 'h-[370px] min-h-[340px]' : 'min-h-[480px] h-[540px]'
+        }`}
+      >
         {initError ? (
           <div className="flex flex-col items-center justify-center h-full p-6 text-center">
             <AlertTriangle className="w-10 h-10 text-amber-400 mb-3" />
@@ -232,7 +236,7 @@ export const EarthGlobe3D: React.FC = () => {
         )}
       </div>
 
-      <div className="lg:col-span-3 flex flex-col gap-3">
+      <div className={`lg:col-span-3 flex flex-col gap-3 ${compact ? 'lg:h-[370px] lg:overflow-y-auto pr-0.5' : ''}`}>
         <div className="glass-panel rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">

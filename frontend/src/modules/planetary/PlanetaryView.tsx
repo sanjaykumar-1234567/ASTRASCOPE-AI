@@ -151,14 +151,12 @@ export const PlanetaryView: React.FC<PlanetaryViewProps> = ({ datasets, models, 
         </div>
       </div>
 
-      {/* Real EuroSAT Inference + Lazy-Loaded 3D Globe side-by-side / compact */}
-      <div className={expanded3D ? '' : 'max-h-[340px] overflow-hidden rounded-xl'}>
-        <ModuleErrorBoundary moduleName={mode === 'earth' ? '3D Earth Globe' : 'Satellite Orbits'}>
-          <Suspense fallback={<div className="glass-panel rounded-xl h-[320px] flex items-center justify-center text-xs text-cyan-300 animate-pulse">Loading Cesium 3D Earth Engine...</div>}>
-            {mode === 'earth' ? <EarthGlobe3D /> : <SatelliteOrbit3D />}
-          </Suspense>
-        </ModuleErrorBoundary>
-      </div>
+      {/* Real EuroSAT Inference + Lazy-Loaded 3D Globe */}
+      <ModuleErrorBoundary moduleName={mode === 'earth' ? '3D Earth Globe' : 'Satellite Orbits'}>
+        <Suspense fallback={<div className="glass-panel rounded-xl h-[370px] flex items-center justify-center text-xs text-cyan-300 animate-pulse">Loading Cesium 3D Earth Engine...</div>}>
+          {mode === 'earth' ? <EarthGlobe3D compact={!expanded3D} /> : <SatelliteOrbit3D compact={!expanded3D} />}
+        </Suspense>
+      </ModuleErrorBoundary>
 
       {/* Phase 2: Real EuroSAT Land-Use Inference + Grad-CAM */}
       <div className="glass-panel rounded-xl p-5 space-y-4">

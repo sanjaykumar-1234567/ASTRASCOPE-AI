@@ -101,9 +101,7 @@ export const AtmosphericView: React.FC<AtmosphericViewProps> = ({ datasets, mode
         </div>
       </div>
 
-      <div className={expanded3D ? '' : 'max-h-[340px] overflow-hidden rounded-xl'}>
-        <AtmosphericGlobe3D />
-      </div>
+      <AtmosphericGlobe3D compact={!expanded3D} />
 
       {forecastSeries.length > 0 && latestRun && (
         <div className="glass-panel rounded-xl p-5">

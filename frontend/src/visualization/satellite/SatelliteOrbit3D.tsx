@@ -46,7 +46,7 @@ function computeOrbitCartesian(
   return new Cartesian3(xEci, yEci, zEci);
 }
 
-export const SatelliteOrbit3D: React.FC = () => {
+export const SatelliteOrbit3D: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<Viewer | null>(null);
   const startJulianRef = useRef<JulianDate | null>(null);
@@ -236,7 +236,11 @@ export const SatelliteOrbit3D: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full">
       <div className="lg:col-span-9 flex flex-col gap-3">
-        <div className="relative rounded-xl overflow-hidden border border-blue-500/20 bg-[#040711] min-h-[440px] h-[480px]">
+        <div
+          className={`relative rounded-xl overflow-hidden border border-blue-500/20 bg-[#040711] ${
+            compact ? 'h-[330px] min-h-[300px]' : 'min-h-[440px] h-[480px]'
+          }`}
+        >
           {initError ? (
             <div className="flex flex-col items-center justify-center h-full p-6 text-center">
               <AlertTriangle className="w-10 h-10 text-amber-400 mb-3" />
